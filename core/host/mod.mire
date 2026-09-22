@@ -1,0 +1,31 @@
+module host
+
+extern fn pal_io_print_err: (msg :&str) lib "c"
+extern fn pal_time_now_ms: () :i64 lib "c"
+extern fn pal_time_now_ns: () :i64 lib "c"
+extern fn pal_random_fill: (buf :&mut str, len :i64) :bool lib "c"
+extern fn pal_env_get: (name :&str) :&str lib "c"
+
+pub fn print: (msg :&str) {
+    pal_io_print_err(msg)
+}
+
+pub fn eprint: (msg :&str) {
+    pal_io_print_err(msg)
+}
+
+pub fn now_ms: () :i64 {
+    return pal_time_now_ms()
+}
+
+pub fn now_ns: () :i64 {
+    return pal_time_now_ns()
+}
+
+pub fn random_fill: (buf :&mut str, len :i64) :bool {
+    return pal_random_fill(buf len)
+}
+
+pub fn env: (name :&str) :&str {
+    return pal_env_get(name)
+}

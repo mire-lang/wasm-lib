@@ -1,0 +1,27 @@
+[project]
+name = "wasm"
+version = "0.1.0"
+description = "WASI-oriented host primitives for Mire"
+entry = "code/mod.mire"
+
+[paths]
+sources = "."
+tests = "tests"
+output = "bin"
+cache = "bin/.cache"
+
+[dependencies]
+mire = { path = "../mire" }
+wasm = { path = "." }  # self-dependency for test `load wasm` (circular but required for test access)
+
+[security]
+mode = "strict"
+externs = ["rt_*", "pal_*", "wasm_*"]
+extern_libs = ["c"]
+
+[exports]
+host = "core/host"
+fetch = "core/fetch"
+storage = "core/storage"
+canvas = "core/canvas"
+memory = "core/memory"

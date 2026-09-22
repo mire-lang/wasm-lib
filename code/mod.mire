@@ -1,0 +1,6 @@
+module wasm
+load wasm::host
+load wasm::fetch
+load wasm::storage
+load wasm::canvas
+load wasm::memory

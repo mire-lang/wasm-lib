@@ -1,0 +1,22 @@
+module memory
+
+extern fn rt_alloc_raw: (size :i64) :i64 lib "c"
+extern fn rt_free_raw: (ptr :i64) lib "c"
+extern fn rt_read_u32: (ptr :i64) :i64 lib "c"
+extern fn rt_write_u32: (ptr :i64, value :i64) lib "c"
+
+pub fn alloc: (size :i64) :i64 {
+    return rt_alloc_raw(size)
+}
+
+pub fn free: (ptr :i64) {
+    rt_free_raw(ptr)
+}
+
+pub fn read_u32: (ptr :i64) :i64 {
+    return rt_read_u32(ptr)
+}
+
+pub fn write_u32: (ptr :i64, value :i64) {
+    rt_write_u32(ptr value)
+}
