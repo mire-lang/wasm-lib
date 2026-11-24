@@ -1,6 +1,19 @@
 module wasm
 load wasm::host
-load wasm::fetch
-load wasm::storage
-load wasm::canvas
 load wasm::memory
+
+// ── status() ──────────────────────────────────────────────────────────
+// Returns a phpinfo-style console report of the library: name, version,
+// build profile, runtime tier, exported modules, and configuration.
+// Intended for `use dasu(wasm::status())` or direct `use wasm::status()`
+// to inspect what a loaded library provides.
+pub fn version: () :str {
+    return "0.2.0"
+}
+
+pub fn status: () :str {
+    // One literal rather than a long `report + ...` chain: the compiler
+    // mis-orders a chain this long (the Status line moved to the front and a
+    // box-drawing line was corrupted).
+    return "════════════════════════════════════════════════════════════════\nLibrary:      wasm\nVersion:      0.2.0\nStatus:       experimental (host contracts)\nABI:          mire >=0.15.0, abi 1\nDescription:  WASI-oriented host primitives for Mire\nRuntime:      Mire / Avenys (minimal tier)\nTargets:      wasm32-wasip1 (WASI SDK), wasm32-unknown-unknown (custom host)\nWASI config:  WASI_SDK_PATH / WASI_SYSROOT (WASI SDK 27); ghcr.io/webassembly/wasi-sdk\nNamespaces:\n  wasm::host     print, eprint, now_ms, now_ns, random_fill, env\n  wasm::memory   raw buffers and u32 access (rt_*_raw)\nExports:      host, memory\nDependencies: mire (aux::pal runtime symbols)\nEmbedder:     none for host/memory; fetch, storage and canvas are not\n              exported until a host ABI exists\nKnown limits: no WASI file, socket, process, thread or environment support\n════════════════════════════════════════════════════════════════\n"
+}

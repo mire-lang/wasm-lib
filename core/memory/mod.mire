@@ -1,22 +1,23 @@
 module memory
 
-extern fn rt_alloc_raw: (size :i64) :i64 lib "c"
-extern fn rt_free_raw: (ptr :i64) lib "c"
-extern fn rt_read_u32: (ptr :i64) :i64 lib "c"
-extern fn rt_write_u32: (ptr :i64, value :i64) lib "c"
+// Use the same pointer-typed binding as mire::bytes. Declaring the C
+// arguments as i64 made llc reject the call (`'%t1' defined with type 'i64'
+// but expected 'ptr'`), and a scalar handle cannot be passed to a C pointer
+// parameter without a cast the compiler refuses.
+load mire::aux::pal
 
-pub fn alloc: (size :i64) :i64 {
-    return rt_alloc_raw(size)
+pub fn alloc: (size :i64) :ptr {
+    return pal::bytes_alloc(size)
 }
 
-pub fn free: (ptr :i64) {
-    rt_free_raw(ptr)
+pub fn free: (p :ptr) {
+    pal::bytes_free(p)
 }
 
-pub fn read_u32: (ptr :i64) :i64 {
-    return rt_read_u32(ptr)
+pub fn read_u32: (p :ptr) :i64 {
+    return pal::read_u32(p)
 }
 
-pub fn write_u32: (ptr :i64, value :i64) {
-    rt_write_u32(ptr value)
+pub fn write_u32: (p :ptr, value :i64) {
+    pal::write_u32(p value)
 }

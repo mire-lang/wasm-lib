@@ -1,13 +1,18 @@
 module host
 
+extern fn rt_io_write: (selector :i64, data :&str) :i64 lib "pal"
 extern fn pal_io_print_err: (msg :&str) lib "c"
 extern fn pal_time_now_ms: () :i64 lib "c"
 extern fn pal_time_now_ns: () :i64 lib "c"
 extern fn pal_random_fill: (buf :&mut str, len :i64) :bool lib "c"
 extern fn pal_env_get: (name :&str) :&str lib "c"
 
+cons SEL_OUT = 1 :i64
+
 pub fn print: (msg :&str) {
-    pal_io_print_err(msg)
+    // This used to call pal_io_print_err, so print() and eprint() both wrote
+    // to stderr. Route stdout through the runtime selector instead.
+    use rt_io_write(SEL_OUT msg)
 }
 
 pub fn eprint: (msg :&str) {

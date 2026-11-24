@@ -1,0 +1,45 @@
+// Per-symbol suite: wasm::memory.
+//
+// Cases: success (a u32 written to a raw buffer reads back unchanged), limit
+// (the all-ones value is not mistaken for an error or a null handle), anomaly
+// (two live allocations are independent, so writing one does not disturb the
+// other).
+
+load wasm
+
+@[test]
+pub fn memory_success_write_then_read: () :bool {
+    set p = memory::alloc(8)
+    if p == 0 { return false }
+    memory::write_u32(p, 0x12345678)
+    set value = memory::read_u32(p)
+    memory::free(p)
+    return value == 0x12345678
+}
+
+@[test]
+pub fn memory_limit_all_ones: () :bool {
+    set p = memory::alloc(4)
+    if p == 0 { return false }
+    memory::write_u32(p, 0xFFFFFFFF)
+    set value = memory::read_u32(p)
+    memory::free(p)
+    return value == 0xFFFFFFFF
+}
+
+@[test]
+pub fn memory_anomaly_allocations_do_not_alias: () :bool {
+    set a = memory::alloc(4)
+    set b = memory::alloc(4)
+    if a == 0 { return false }
+    if b == 0 {
+        memory::free(a)
+        return false
+    }
+    memory::write_u32(a, 1)
+    memory::write_u32(b, 2)
+    set ok = memory::read_u32(a) == 1 && memory::read_u32(b) == 2
+    memory::free(a)
+    memory::free(b)
+    return ok
+}
