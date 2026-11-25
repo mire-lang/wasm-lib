@@ -26,11 +26,8 @@ The `host` MVP API exposes `print`, `eprint`, `now_ms`, `now_ns`,
 `memory::read_u32`, and `memory::write_u32` provide FFI buffers with explicit
 ownership.
 
-The F6 host contracts are also available through `fetch`, `storage`, and
-`canvas`. They intentionally use opaque integer request handles and borrowed
-strings so the host owns asynchronous state and persistent storage. An
-embedding host must provide the `wasm_*` externs when those operations are
-used; merely loading the package does not require them at link time.
+`fetch`, `storage`, and `canvas` are not exported: there is no host ABI for
+them yet, and the package does not ship placeholders.
 
 ## Targets
 
