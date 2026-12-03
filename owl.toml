@@ -1,6 +1,6 @@
 [project]
 name = "wasm"
-version = "0.3.0"
+version = "0.3.1"
 description = "WASI-oriented host primitives for Mire"
 entry = "code/mod.mire"
 
@@ -26,8 +26,22 @@ mire = { path = "~/.owl/libs/mire" }
 
 [security]
 mode = "strict"
-externs = ["rt_*", "pal_*", "wasm_*"]
-extern_libs = ["c", "pal"]
+# The runtime bindings (`rt_*`) and the libc calls the platform layer of the
+# standard library makes. The allowlist is checked for the loaded modules too,
+# so the names the `mire::pal` categories reach have to be here.
+externs = [
+  "rt_*",
+  "wasm_*",
+  "clock_gettime",
+  "close",
+  "getcwd",
+  "getenv",
+  "getrandom",
+  "open",
+  "read",
+  "write",
+]
+extern_libs = ["c"]
 
 [exports]
 host = "core/host"

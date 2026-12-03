@@ -1,36 +1,42 @@
 module host
 
-extern fn rt_io_write: (selector :i64, data :&str) :i64 lib "pal"
-extern fn pal_io_print_err: (msg :&str) lib "c"
-extern fn pal_time_now_ms: () :i64 lib "c"
-extern fn pal_time_now_ns: () :i64 lib "c"
-extern fn pal_random_fill: (buf :&mut str, len :i64) :bool lib "c"
-extern fn pal_env_get: (name :&str) :&str lib "c"
+// The host primitives are the platform layer of the Mire standard library.
+// They are reached through `mire::pal`, one category per namespace, and the
+// libc calls they make are the ones the standard library declares in
+// `mire::pal::host`.
+
+load mire::aux::pal
+load mire::pal::io
+load mire::pal::time
+load mire::pal::random
+load mire::pal::env
 
 cons SEL_OUT = 1 :i64
 
 pub fn print: (msg :&str) {
-    // This used to call pal_io_print_err, so print() and eprint() both wrote
-    // to stderr. Route stdout through the runtime selector instead.
-    use rt_io_write(SEL_OUT msg)
+    // This used to call the diagnostic stream, so print() and eprint() both
+    // wrote to stderr. Route stdout through the runtime selector instead.
+    use pal::io_write(SEL_OUT msg)
 }
 
 pub fn eprint: (msg :&str) {
-    pal_io_print_err(msg)
+    io::print_err(msg)
 }
 
 pub fn now_ms: () :i64 {
-    return pal_time_now_ms()
+    return time::now_ms()
 }
 
 pub fn now_ns: () :i64 {
-    return pal_time_now_ns()
+    return time::now_ns()
 }
 
 pub fn random_fill: (buf :&mut str, len :i64) :bool {
-    return pal_random_fill(buf len)
+    return random::fill(buf len)
 }
 
-pub fn env: (name :&str) :&str {
-    return pal_env_get(name)
+// The value of an environment variable. The platform layer hands back a copy,
+// so the caller owns it.
+pub fn env: (name :&str) :str {
+    return mire::pal::env::get(name)
 }

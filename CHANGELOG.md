@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.1] - 2026-12-03
+
+### Changed
+
+- **The host primitives use the platform layer of the Mire standard library.**
+  The `pal_*` declarations are gone: `host::print`, `host::eprint`,
+  `host::now_ms`, `host::now_ns`, `host::random_fill` and `host::env` call
+  `mire::pal::io`, `mire::pal::time`, `mire::pal::random` and `mire::pal::env`
+  respectively. `host::env` now returns an owned `str`.
+- **The security allowlist names the libc calls the platform layer makes**
+  instead of the removed `pal_*` family, and `extern_libs` is `["c"]`.
+
 ## [0.3.0] - 2026-11-25
 
 ### Changed
