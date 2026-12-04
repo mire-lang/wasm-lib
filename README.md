@@ -31,6 +31,26 @@ ownership.
 `fetch`, `storage`, and `canvas` are not exported: there is no host ABI for
 them yet, and the package does not ship placeholders.
 
+## Status
+
+The package reports what it offers:
+
+```mire
+load wasm
+use dasu(wasm::status())
+```
+
+```
+Library: wasm
+Version: 0.3.2
+Entry points:
+  wasm::host::print        write a line to the standard output
+  wasm::memory::alloc      allocate a buffer for the host
+  ...
+```
+
+`wasm::version()` returns the version on its own.
+
 ## Targets
 
 Use `wasm32-wasip1` with WASI SDK for a Wasmtime executable. Set
