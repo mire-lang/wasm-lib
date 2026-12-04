@@ -2,18 +2,20 @@ module wasm
 load wasm::host
 load wasm::memory
 
-// ── status() ──────────────────────────────────────────────────────────
-// Returns a phpinfo-style console report of the library: name, version,
-// build profile, runtime tier, exported modules, and configuration.
-// Intended for `use dasu(wasm::status())` or direct `use wasm::status()`
-// to inspect what a loaded library provides.
+// ── version() ──────────────────────────────────────────────────────────
+// The version this package declares. A consumer that checks the version of
+// the library it links against reads it from here.
 pub fn version: () :str {
     return "0.3.2"
 }
 
+// ── status() ──────────────────────────────────────────────────────────
+// The version of the library and one entry point per namespace, with a
+// one-line help for each. Intended for `use dasu(wasm::status())` or direct
+// `use wasm::status()` to see what the loaded library offers.
 pub fn status: () :str {
     // One literal rather than a long `report + ...` chain: the compiler
     // mis-orders a chain this long (the Status line moved to the front and a
     // box-drawing line was corrupted).
-    return "════════════════════════════════════════════════════════════════\nLibrary:      wasm\nVersion:      0.3.2\nStatus:       experimental (host contracts)\nABI:          mire >=0.15.0, abi 1\nDescription:  WASI-oriented host primitives for Mire\nRuntime:      Mire / Avenys (minimal tier)\nTargets:      wasm32-wasip1 (WASI SDK), wasm32-unknown-unknown (custom host)\nWASI config:  WASI_SDK_PATH / WASI_SYSROOT (WASI SDK 27); ghcr.io/webassembly/wasi-sdk\nNamespaces:\n  wasm::host     print, eprint, now_ms, now_ns, random_fill, env\n  wasm::memory   raw buffers and u32 access (rt_*_raw)\nExports:      host, memory\nDependencies: mire (pal platform layer, aux::pal runtime symbols)\nEmbedder:     none for host/memory; fetch, storage and canvas are not\n              exported until a host ABI exists\nKnown limits: no WASI file, socket, process, thread or environment support\n════════════════════════════════════════════════════════════════\n"
+    return "Library: wasm\nVersion: 0.3.2\nEntry points:\n  wasm::host::print        write a line to the standard output\n  wasm::host::eprint       write a line to the standard error\n  wasm::host::now_ms       milliseconds since the Unix epoch\n  wasm::host::now_ns       nanoseconds since the Unix epoch\n  wasm::host::random_fill  fill a buffer with random bytes\n  wasm::host::env          read an environment variable\n  wasm::memory::alloc      allocate a buffer for the host\n  wasm::memory::free       release a buffer\n  wasm::memory::read_u32   read a u32 from a buffer\n  wasm::memory::write_u32  write a u32 into a buffer\n"
 }

@@ -2,6 +2,12 @@
 
 ## [0.3.2] - 2026-12-04
 
+### Changed
+
+- **The status report is the version and the entry points.** `wasm::status()`
+  answers with the version and one entry point per namespace, with a one-line
+  help for each.
+
 ### Fixed
 
 - **The strict allowlist names the full libc surface the platform layer
