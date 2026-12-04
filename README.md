@@ -3,7 +3,7 @@
 Host-oriented primitives for Mire programs targeting WASI or freestanding
 `wasm32-unknown-unknown`.
 
-Version **0.3.1** — [CHANGELOG](CHANGELOG.md).
+Version **0.3.2** — [CHANGELOG](CHANGELOG.md).
 
 ## Usage
 

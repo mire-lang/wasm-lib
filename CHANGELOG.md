@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.2] - 2026-12-04
+
+### Fixed
+
+- **The strict allowlist names the full libc surface the platform layer
+  reaches.** The 0.3.1 list named eight calls, so a program that loaded the
+  package was refused at the first call the list did not name. The entry now
+  carries the complete set, and the `wasm_*` imports stay for the
+  `wasm32-unknown-unknown` embedder.
+
 ## [0.3.1] - 2026-12-03
 
 ### Changed
