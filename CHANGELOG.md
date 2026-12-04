@@ -10,7 +10,11 @@
   `mire::pal::io`, `mire::pal::time`, `mire::pal::random` and `mire::pal::env`
   respectively. `host::env` now returns an owned `str`.
 - **The security allowlist names the libc calls the platform layer makes**
-  instead of the removed `pal_*` family, and `extern_libs` is `["c"]`.
+  instead of the removed `pal_*` family, and `extern_libs` is `["c"]`. The
+  list is the one the platform layer reaches, one name per call: the
+  allowlist is checked for the loaded modules too, so a program that loads
+  this package has to be allowed the calls the platform layer makes on its
+  behalf.
 
 ## [0.3.0] - 2026-11-25
 

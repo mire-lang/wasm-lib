@@ -30,16 +30,22 @@ mode = "strict"
 # standard library makes. The allowlist is checked for the loaded modules too,
 # so the names the `mire::pal` categories reach have to be here.
 externs = [
+  # The runtime this package is built against.
   "rt_*",
+  # The imports a `wasm32-unknown-unknown` embedder provides. There is no
+  # libc on that target, so the host supplies them.
   "wasm_*",
-  "clock_gettime",
-  "close",
-  "getcwd",
-  "getenv",
-  "getrandom",
-  "open",
-  "read",
-  "write",
+  # The platform layer (`mire::pal`) is compiled into every program that uses
+  # it, so the C calls it makes are part of this package's own surface.
+  "accept", "accept4", "access", "bind", "chdir", "chmod", "clock_gettime",
+  "close", "closedir", "connect", "dup", "dup2", "__errno_location", "execvp",
+  "_exit", "exit", "fdopendir", "fork", "free", "freeaddrinfo", "getaddrinfo",
+  "getcwd", "getenv", "geteuid", "getpid", "getrandom", "isatty", "kill",
+  "listen", "lseek", "malloc", "memcpy", "memset", "mkdir", "mmap", "munmap",
+  "nanosleep", "open", "openat", "opendir", "pipe", "poll", "pthread_join",
+  "read", "readdir", "realloc", "realpath", "recv", "recvfrom", "rename",
+  "rmdir", "send", "sendto", "setsockopt", "socket", "unlink", "unlinkat",
+  "waitpid", "write",
 ]
 extern_libs = ["c"]
 
