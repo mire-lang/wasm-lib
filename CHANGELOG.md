@@ -7,9 +7,19 @@
 - **The status report is the version and the entry points.** `wasm::status()`
   answers with the version and one entry point per namespace, with a one-line
   help for each.
+- **The manifest names the version it builds against.** The dependency carries
+  `mire@2.1.5-beta`, and the lockfile says which version of the standard
+  library the package was resolved against.
 
 ### Fixed
 
+- **The runtime bindings are reached by their canonical path.** The memory
+  helpers and the host module reached them by their short name, and the short
+  name of a module follows the order the modules were loaded in. The platform
+  layer has an umbrella module that asks for the same name, so a program that
+  loaded `mire::pal` took the name first and the calls failed. The canonical
+  path always names the module it spells, so that is what the package uses
+  now.
 - **The strict allowlist names the full libc surface the platform layer
   reaches.** The 0.3.1 list named eight calls, so a program that loaded the
   package was refused at the first call the list did not name. The entry now
