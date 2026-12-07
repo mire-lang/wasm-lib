@@ -16,7 +16,7 @@ cons SEL_OUT = 1 :i64
 pub fn print: (msg :&str) {
     // This used to call the diagnostic stream, so print() and eprint() both
     // wrote to stderr. Route stdout through the runtime selector instead.
-    use pal::io_write(SEL_OUT msg)
+    use mire::aux::pal::io_write(SEL_OUT msg)
 }
 
 pub fn eprint: (msg :&str) {

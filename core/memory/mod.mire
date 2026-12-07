@@ -7,17 +7,17 @@ module memory
 load mire::aux::pal
 
 pub fn alloc: (size :i64) :ptr {
-    return pal::bytes_alloc(size)
+    return mire::aux::pal::bytes_alloc(size)
 }
 
 pub fn free: (p :ptr) {
-    pal::bytes_free(p)
+    mire::aux::pal::bytes_free(p)
 }
 
 pub fn read_u32: (p :ptr) :i64 {
-    return pal::read_u32(p)
+    return mire::aux::pal::read_u32(p)
 }
 
 pub fn write_u32: (p :ptr, value :i64) {
-    pal::write_u32(p value)
+    mire::aux::pal::write_u32(p value)
 }
