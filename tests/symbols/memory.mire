@@ -11,8 +11,8 @@ load wasm
 pub fn memory_success_write_then_read: () :bool {
     set p = memory::alloc(8)
     if p == 0 { return false }
-    memory::write_u32(p, 0x12345678)
-    set value = memory::read_u32(p)
+    memory::write::u32(p, 0x12345678)
+    set value = memory::read::u32(p)
     memory::free(p)
     return value == 0x12345678
 }
@@ -21,8 +21,8 @@ pub fn memory_success_write_then_read: () :bool {
 pub fn memory_limit_all_ones: () :bool {
     set p = memory::alloc(4)
     if p == 0 { return false }
-    memory::write_u32(p, 0xFFFFFFFF)
-    set value = memory::read_u32(p)
+    memory::write::u32(p, 0xFFFFFFFF)
+    set value = memory::read::u32(p)
     memory::free(p)
     return value == 0xFFFFFFFF
 }
@@ -36,9 +36,9 @@ pub fn memory_anomaly_allocations_do_not_alias: () :bool {
         memory::free(a)
         return false
     }
-    memory::write_u32(a, 1)
-    memory::write_u32(b, 2)
-    set ok = memory::read_u32(a) == 1 && memory::read_u32(b) == 2
+    memory::write::u32(a, 1)
+    memory::write::u32(b, 2)
+    set ok = memory::read::u32(a) == 1 && memory::read::u32(b) == 2
     memory::free(a)
     memory::free(b)
     return ok

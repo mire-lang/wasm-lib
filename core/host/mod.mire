@@ -16,22 +16,22 @@ cons SEL_OUT = 1 :i64
 pub fn print: (msg :&str) {
     // This used to call the diagnostic stream, so print() and eprint() both
     // wrote to stderr. Route stdout through the runtime selector instead.
-    use mire::aux::pal::io_write(SEL_OUT msg)
+    use mire::aux::pal::io::write(SEL_OUT msg)
 }
 
 pub fn eprint: (msg :&str) {
-    io::print_err(msg)
+    io::print::err(msg)
 }
 
-pub fn now_ms: () :i64 {
-    return time::now_ms()
+pub fn now::ms: () :i64 {
+    return time::now::ms()
 }
 
-pub fn now_ns: () :i64 {
-    return time::now_ns()
+pub fn now::ns: () :i64 {
+    return time::now::ns()
 }
 
-pub fn random_fill: (buf :&mut str, len :i64) :bool {
+pub fn random::fill: (buf :&mut str, len :i64) :bool {
     return random::fill(buf len)
 }
 

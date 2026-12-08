@@ -9,11 +9,11 @@ load wasm
 
 @[test]
 pub fn host_success_clocks: () :bool {
-    set first_ns = host::now_ns()
-    set first_ms = host::now_ms()
+    set first_ns = host::now::ns()
+    set first_ms = host::now::ms()
     if first_ns <= 0 { return false }
     if first_ms <= 0 { return false }
-    set second_ns = host::now_ns()
+    set second_ns = host::now::ns()
     if second_ns < first_ns { return false }
     return true
 }

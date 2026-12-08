@@ -19,13 +19,13 @@ load wasm
 
 pub fn main: () {
     use! host::print("Hello from Mire")
-    set started = use! host::now_ms()
+    set started = use! host::now::ms()
 }
 ```
 
-The `host` MVP API exposes `print`, `eprint`, `now_ms`, `now_ns`,
-`random_fill`, and `env`. `memory::alloc`, `memory::free`,
-`memory::read_u32`, and `memory::write_u32` provide FFI buffers with explicit
+The `host` MVP API exposes `print`, `eprint`, `now::ms`, `now::ns`,
+`random::fill`, and `env`. `memory::alloc`, `memory::free`,
+`memory::read::u32`, and `memory::write::u32` provide FFI buffers with explicit
 ownership.
 
 `fetch`, `storage`, and `canvas` are not exported: there is no host ABI for

@@ -4,6 +4,14 @@
 
 ### Changed
 
+- **The public names are hierarchical.** Every public function and struct of
+  the package is now spelled with `::` between the parts of its name, and no
+  public name carries an underscore: `host::io::print::err` was
+  `io_print_err`, and the memory helpers say which width they move. The rule
+  is mechanical — each `_` of a name became `::` — so a name says which
+  namespace it belongs to and a reader can find the rest of the family by the
+  prefix. The declarations keep the `::`; the compiler normalizes a call to
+  the dotted form it emits.
 - **The status report is the version and the entry points.** `wasm::status()`
   answers with the version and one entry point per namespace, with a one-line
   help for each.
