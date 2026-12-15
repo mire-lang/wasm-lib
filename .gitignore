@@ -4,6 +4,7 @@ target/
 .cobject_cache/
 
 # Per-run logs and throwaway fixtures
+tests/log/
 tests/**/logs/*
 !tests/**/logs/.gitkeep
 tests/**/fixtures/tmp/*
