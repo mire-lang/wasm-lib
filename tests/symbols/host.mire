@@ -1,0 +1,42 @@
+// Per-symbol suite: wasm::host.
+//
+// Cases: success (the nanosecond clock advances and the wall clock is
+// positive), limit (an unset environment name reads back as an empty string
+// rather than failing), anomaly (an empty name and a name containing '=' are
+// not variables and also read back empty).
+
+load wasm
+
+@[test]
+pub fn host_success_clocks: () :bool {
+    set first_ns = host::now::ns()
+    set first_ms = host::now::ms()
+    if first_ns <= 0 { return false }
+    if first_ms <= 0 { return false }
+    set second_ns = host::now::ns()
+    if second_ns < first_ns { return false }
+    return true
+}
+
+@[test]
+pub fn host_success_env_reads_known_name: () :bool {
+    // PATH is present in every normal test environment; HOME is checked too
+    // because some CI shells scrub PATH but keep the home directory.
+    set path = host::env("PATH")
+    set home = host::env("HOME")
+    return path != "" || home != ""
+}
+
+@[test]
+pub fn host_limit_unset_name_is_empty: () :bool {
+    return host::env("MIRE_WASM_TEST_NAME_THAT_CANNOT_EXIST_42") == ""
+}
+
+@[test]
+pub fn host_anomaly_invalid_names_are_empty: () :bool {
+    // An empty name is not a variable, and '=' is the separator in the
+    // underlying environ format, so neither can name an existing entry.
+    set empty = host::env("")
+    set assignment = host::env("PATH=/tmp")
+    return empty == "" && assignment == ""
+}
